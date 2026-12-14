@@ -2,6 +2,8 @@
 
 Personal portfolio built with SvelteKit and Tailwind CSS.
 
+[View the live portfolio](https://codewithmalhar.github.io/Malhar-Portfolio/)
+
 ## License
 
 Modified by Malhar Kulkarni on 14 December 2026. Changes include personal content, the logo,
