@@ -1,0 +1,217 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-heading: 'TBJ Monodrip Inktrap', 'Cascadia Mono', monospace;
+  --font-body: 'Clash Grotesk', 'Space Grotesk', sans-serif;
+  --font-code: 'Cascadia Mono', monospace;
+  --font-mechsuit: 'Mechsuit', sans-serif;
+  --font-angeles: 'Angeles', cursive;
+
+  --color-text: #280609;
+  --color-background: #e7fdfd;
+  --color-primary: #22ddcd;
+  --color-secondary: #f5c1c6;
+  --color-accent: #20cbbd;
+  --color-custom-1: #d1f2f5;
+  --color-custom-2: #b1a2e2;
+  --color-custom-3: #de86ea;
+  --color-custom-4: #8fb3ff;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@utility text-stroke-* {
+  -webkit-text-stroke-width: --value(integer) px;
+  -webkit-text-stroke-width: --value([*]);
+  -webkit-text-stroke-color: --value(--color-*);
+  -webkit-text-stroke-color: --value([*]);
+}
+
+@layer base {
+  section,
+  div,
+  p,
+  span,
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply duration-200;
+  }
+
+  body {
+    @apply font-body dark:bg-slate-800 duration-300;
+  }
+
+  h1 {
+    @apply font-heading font-extrabold text-text;
+    @apply text-5xl md:text-6xl lg:text-7xl xl:text-[5rem];
+  }
+
+  h2 {
+    @apply font-heading font-extrabold text-text;
+    @apply text-4xl md:text-5xl lg:text-6xl;
+  }
+
+  h3,
+  h4 {
+    @apply font-body text-text;
+  }
+
+  h3 {
+    @apply text-xl md:text-2xl font-bold;
+  }
+
+  h4 {
+    @apply md:text-lg lg:text-xl font-semibold;
+  }
+
+  p {
+    @apply font-body font-medium text-text;
+  }
+
+  a {
+    @apply font-body font-medium;
+  }
+
+  code > * {
+    @apply font-heading;
+  }
+
+  @font-face {
+    font-family: 'Mechsuit';
+    src:
+      local('Mechsuit'),
+      url('/fonts/Mechsuit.woff2') format('woff2');
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: 'Angeles';
+    src:
+      local('Angeles'),
+      url('/fonts/ANGELES.woff2') format('woff2');
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: 'Clash Grotesk';
+    src: url('/fonts/ClashGrotesk/ClashGrotesk-Light.woff2') format('woff2');
+    font-weight: 300;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: 'Clash Grotesk';
+    src: url('/fonts/ClashGrotesk/ClashGrotesk-Regular.woff2') format('woff2');
+    font-weight: 400;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: 'Clash Grotesk';
+    src: url('/fonts/ClashGrotesk/ClashGrotesk-Medium.woff2') format('woff2');
+    font-weight: 500;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: 'Clash Grotesk';
+    src: url('/fonts/ClashGrotesk/ClashGrotesk-Semibold.woff2') format('woff2');
+    font-weight: 600;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: 'Clash Grotesk';
+    src: url('/fonts/ClashGrotesk/ClashGrotesk-Bold.woff2') format('woff2');
+    font-weight: 700;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: 'TBJ Monodrip Inktrap';
+    src: url('/fonts/TBJMonodripInktrap/TBJMonodripInktrapDemo-Light.woff2') format('woff2');
+    font-weight: 300;
+    font-display: swap;
+    size-adjust: 90%;
+  }
+
+  @font-face {
+    font-family: 'TBJ Monodrip Inktrap';
+    src: url('/fonts/TBJMonodripInktrap/TBJMonodripInktrapDemo-Reg.woff2') format('woff2');
+    font-weight: 400;
+    font-display: swap;
+    size-adjust: 90%;
+  }
+
+  @font-face {
+    font-family: 'TBJ Monodrip Inktrap';
+    src: url('/fonts/TBJMonodripInktrap/TBJMonodripInktrapDemo-Medium.woff2') format('woff2');
+    font-weight: 500;
+    font-display: swap;
+    size-adjust: 90%;
+  }
+
+  @font-face {
+    font-family: 'TBJ Monodrip Inktrap';
+    src: url('/fonts/TBJMonodripInktrap/TBJMonodripInktrapDemo-SemBd.woff2') format('woff2');
+    font-weight: 600;
+    font-display: swap;
+    size-adjust: 90%;
+  }
+
+  @font-face {
+    font-family: 'TBJ Monodrip Inktrap';
+    src: url('/fonts/TBJMonodripInktrap/TBJMonodripInktrapDemo-Bold.woff2') format('woff2');
+    font-weight: 700;
+    font-display: swap;
+    size-adjust: 90%;
+  }
+}
+
+@-webkit-keyframes scale-up-center {
+  0% {
+    -webkit-transform: scale(0);
+    transform: scale(0);
+  }
+  100% {
+    -webkit-transform: scale(1);
+    transform: scale(1);
+  }
+}
+
+@keyframes scale-up-center {
+  0% {
+    -webkit-transform: scale(0);
+    transform: scale(0);
+  }
+  100% {
+    -webkit-transform: scale(1);
+    transform: scale(1);
+  }
+}
+
+.bg-halftone {
+  --dot-color: var(--color-slate-600);
+
+  background-image: radial-gradient(circle at center, var(--dot-color) 1px, transparent 0);
+  background-size: 1rem 1rem;
+  background-repeat: round;
+}
+
+.dark .bg-halftone {
+  --dot-color: var(--color-slate-500);
+}
+
+.bg-halftone.bg-halftone-45 {
+  background-image:
+    radial-gradient(circle at center, var(--dot-color) 1px, transparent 0),
+    radial-gradient(circle at center, var(--dot-color) 1px, transparent 0);
+  background-size: 1.3rem 1.3rem;
+  background-position:
+    0 0,
+    0.65rem 0.65rem;
+}
