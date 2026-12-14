@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { resolve } from '$app/paths';
+  import { siteAsset } from '$lib/asset-path';
   import { onMount } from 'svelte';
 
   import 'katex/dist/katex.min.css';
@@ -193,7 +195,7 @@
         >
           {#if project.imageUrl}
             <img
-              src={project.imageUrl}
+              src={siteAsset(project.imageUrl)}
               alt={project.name}
               title={project.name}
               class="col-start-1 row-start-1 h-full w-full text-transparent object-cover object-center
@@ -314,7 +316,10 @@
 
       <!-- README.md -->
       <hr class="mt-16 border border-slate-700 dark:border-slate-300" />
-      <a href={project.readmeUrl} class="hover:underline">
+      <a
+        href={project.readmeUrl ? siteAsset(project.readmeUrl) : undefined}
+        class="hover:underline"
+      >
         <span class="dark:text-white block my-2 md:text-lg lg:text-xl font-medium">
           {#if markdownStatus === 'loading'}
             Loading...
@@ -364,7 +369,7 @@
 
     <div class="flex justify-center py-16 w-full">
       <Button
-        href="/#portfolio"
+        href={resolve('/#portfolio')}
         aria-label="Back to home"
         title="Back to home"
         variant="primary"
@@ -394,7 +399,7 @@
   Top
 </Button>
 
-<div class="markdown-content hidden"><a href="/">_</a></div>
+<div class="markdown-content hidden"><a href={resolve('/')}>_</a></div>
 
 <style>
   :global(.markdown-alert) {

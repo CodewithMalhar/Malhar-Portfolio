@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { siteAsset } from '$lib/asset-path';
   import { onMount } from 'svelte';
   import type { PageData } from './$types';
   import { page } from '$app/state';
@@ -17,7 +18,7 @@
 
   let { data }: Props = $props();
 
-  let currentPath = $derived(page.url.pathname);
+  let projectId = $derived(page.params.id);
 
   onMount(() => {
     data.projectService.openDetail(data.project, data.fetch);
@@ -32,13 +33,16 @@
   <meta name="twitter:description" content={data.project.description || ''} />
 
   <meta property="og:image:alt" content={data.project.name} />
-  <meta property="og:image" content={data.project.imageUrl} />
+  <meta
+    property="og:image"
+    content={data.project.imageUrl ? siteAsset(data.project.imageUrl) : undefined}
+  />
 </svelte:head>
 
 <main>
-  {#if currentPath === '/$projects$/loading'}
+  {#if projectId === 'loading'}
     <ProjectDetailLoading project={projectStore.projectDetail} />
-  {:else if currentPath === '/$projects$/error'}
+  {:else if projectId === 'error'}
     <ProjectDetailError
       project={projectStore.projectDetail}
       errorMessage={projectStore.detailError ?? undefined}

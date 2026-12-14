@@ -20,14 +20,11 @@ export const load = (async ({ url, fetch }) => {
 
   const projectService = new ProjectService(repo);
 
-  const id = url.pathname.split('/').slice(-1)[0];
+  const id = url.pathname.split('/').filter(Boolean).at(-1);
   const project: Project | undefined = initialProjects.find((project) => project.id === id);
 
   if (project === undefined) {
-    if (
-      import.meta.env.DEV &&
-      (url.pathname === '/$projects$/error' || url.pathname === '/$projects$/loading')
-    ) {
+    if (import.meta.env.DEV && (id === 'error' || id === 'loading')) {
       return {
         project: initialProjects[0] as Project,
         projectService,

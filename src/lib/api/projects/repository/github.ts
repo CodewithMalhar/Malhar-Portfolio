@@ -1,3 +1,4 @@
+import { siteAsset } from '$lib/asset-path';
 import type { Project } from '$lib/api/projects/types';
 import type { ProjectRepository, Release, RepoBase } from './types';
 
@@ -26,7 +27,7 @@ export class GitHubRepository implements ProjectRepository {
   async fetchReadme(project: Project, fetch: typeof globalThis.fetch): Promise<string | null> {
     if (!project.readmeUrl) return null;
 
-    const response = await fetch(project.readmeUrl, { method: 'GET' });
+    const response = await fetch(siteAsset(project.readmeUrl), { method: 'GET' });
     if (!response.ok) return null;
     return await response.text();
   }

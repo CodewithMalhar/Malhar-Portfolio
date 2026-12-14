@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { resolve } from '$app/paths';
+  import { siteAsset } from '$lib/asset-path';
   import { onMount } from 'svelte';
   import { scale } from 'svelte/transition';
 
@@ -59,7 +61,7 @@
 <!-- Shadow card -->
 <div in:scale class="w-full bg-slate-900 {cardButtonColors[cardColor].dark.bg} flex">
   <a
-    href="/$projects$/{project.id}"
+    href={resolve('/$projects$/[id]', { id: project.id })}
     class="w-full flex"
     aria-labelledby={mainLabelId}
     title={project.name}
@@ -83,7 +85,7 @@
         <!-- Background image -->
         {#if project.imageUrl}
           <img
-            src={project.imageUrl}
+            src={siteAsset(project.imageUrl)}
             alt={project.name}
             class="col-start-1 row-start-1 w-full text-transparent object-cover object-center"
             class:hidden={imgState === 'error'}

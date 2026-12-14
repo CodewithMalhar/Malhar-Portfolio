@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { resolve } from '$app/paths';
   import { page } from '$app/state';
 
   import { faArrowLeft, faExclamationCircle } from '@fortawesome/free-solid-svg-icons';
@@ -38,7 +39,7 @@
 
       <div class="flex flex-row flex-wrap justify-center gap-4 lg:gap-8">
         <!-- button for go back -->
-        <Button variant="primary" href="/" fullWidth={false} noDarkVariant={false}>
+        <Button variant="primary" href={resolve('/')} fullWidth={false} noDarkVariant={false}>
           {#snippet icon()}
             <Fa icon={faArrowLeft} size="lg" />
           {/snippet}

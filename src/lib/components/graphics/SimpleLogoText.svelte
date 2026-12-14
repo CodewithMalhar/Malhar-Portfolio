@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { resolve } from '$app/paths';
   import { EMBLEM_NAME } from '$lib/config';
 
   interface Props {
@@ -9,7 +10,7 @@
 </script>
 
 <div class="mt-0.5 mx-1 relative">
-  <a href="/">
+  <a href={resolve('/')}>
     <div
       class="{isBgTransparent
         ? 'text-accent'

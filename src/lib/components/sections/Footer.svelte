@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { resolve } from '$app/paths';
   import Icon from '@iconify/svelte';
 
   import bg from '$lib/components/graphics/wave-bg.svg';
@@ -72,7 +73,7 @@
       <p class="text-slate-200 text-center text-sm mb-3">
         &copy; {new Date().getFullYear()}, made with ❤️ by
         <a
-          href={noNavLinks ? '/' : '#social'}
+          href={noNavLinks ? resolve('/') : '#social'}
           class="text-primary font-semibold hover:underline active:text-custom-3"
           title="View my social profiles"
         >

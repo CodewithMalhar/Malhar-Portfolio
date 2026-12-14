@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { resolve } from '$app/paths';
   import { onMount } from 'svelte';
 
   import {
@@ -138,7 +139,7 @@
           <div
             class="my-4 md:my-6 lg:my-8 flex w-full justify-center sm:justify-start gap-4 md:gap-6 lg:gap-8"
           >
-            <Button href="/" noDarkVariant={false} variant="secondary">
+            <Button href={resolve('/')} noDarkVariant={false} variant="secondary">
               {#snippet icon()}
                 <Fa icon={faArrowLeft} />
               {/snippet}

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { siteAsset } from '$lib/asset-path';
   import { faExternalLink } from '@fortawesome/free-solid-svg-icons';
   import Fa from 'svelte-fa';
 
@@ -124,7 +125,7 @@
             <PhotoCard
               title={card.title}
               description={card.description}
-              imageSrc={card.imgSrc}
+              imageSrc={card.imgSrc ? siteAsset(card.imgSrc) : undefined}
               bgClass={card.bgClass}
               transformClass={card.transformClass}
               cardSizeClass={card.cardSizeClass}
